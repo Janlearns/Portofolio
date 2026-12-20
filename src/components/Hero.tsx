@@ -1,144 +1,95 @@
-import { useState } from "react";
-import { profile, services } from "../data/profile";
-import { Clock } from "./Clock";
-import { Icon } from "./Icons";
-import { MotionToggle, type MotionToggleProps } from "./MotionToggle";
+import { profile } from "../data/profile";
+import { Arrow, Squiggle } from "./Icons";
 
-/** Back of the flip card: the "Hello, my name is" badge. */
-function CardBack({ onCopyEmail }: { onCopyEmail: () => void }) {
+const TOKENS = ["I", "build", "models", "that", "understand", "language", "."];
+const FOCUS = 5;
+/* A drawing, not a measurement: how much each word "looks at" the others.
+   Row FOCUS ("language") leans on "understand" and "models", like a real head would. */
+const WEIGHTS = [
+  [0.7, 0.3, 0.1, 0, 0, 0, 0],
+  [0.4, 0.6, 0.3, 0, 0, 0, 0],
+  [0.1, 0.6, 0.5, 0.1, 0, 0, 0],
+  [0, 0.1, 0.6, 0.4, 0, 0, 0],
+  [0, 0.2, 0.5, 0.3, 0.4, 0, 0],
+  [0, 0.1, 0.7, 0, 0.9, 0.3, 0],
+  [0, 0, 0.1, 0, 0.2, 0.6, 0.3],
+];
+const Y0 = 190;
+const STEP = 72;
+const LEFT = 150;
+const RIGHT = 390;
+
+/** Ink panel in the portrait's place: the headline sentence as an attention map. */
+function AttentionArt() {
   return (
-    <div className="badge">
-      <div className="badge-top">
-        <span className="badge-hello">Hello</span>
-        <span className="badge-sub">my name is</span>
-      </div>
-      <div className="badge-body">
-        <p className="badge-name">{profile.name}</p>
-        <p className="badge-role">{profile.role}</p>
-        <ul className="badge-facts">
-          <li>
-            <span className="status-dot" aria-hidden="true" /> {profile.status}
-          </li>
-          <li>{profile.location}</li>
-          <li>
-            <button type="button" className="badge-email" onClick={onCopyEmail} title="Copy e-mail address">
-              {profile.email}
-            </button>
-          </li>
-        </ul>
-        <div className="badge-social">
-          {profile.socials.map((s) => (
-            <a key={s.name} href={s.url} target="_blank" rel="noopener" aria-label={s.name} className="social-btn">
-              <Icon name={s.icon} />
-            </a>
-          ))}
-          <a href={profile.cv} target="_blank" rel="noopener" className="badge-cv">
-            CV
-          </a>
-        </div>
-      </div>
-    </div>
+    <svg className="hero-art-svg" viewBox="0 0 540 760" role="img" aria-label="The sentence “I build models that understand language” drawn as an attention map: the word language connects most strongly to understand and models.">
+      <rect width="540" height="760" fill="#22201d" />
+      <text x="48" y="84" className="art-label" fill="#c9bfb1">
+        How a model reads this line
+      </text>
+      <line x1="48" y1="104" x2="160" y2="104" stroke="#7a7168" />
+      {WEIGHTS.map((row, i) =>
+        row.map((w, j) =>
+          w > 0 ? (
+            <line
+              key={`${i}-${j}`}
+              className="art-link"
+              x1={LEFT + 14}
+              y1={Y0 + i * STEP - 9}
+              x2={RIGHT - 14}
+              y2={Y0 + j * STEP - 9}
+              stroke={i === FOCUS ? "#f09a4a" : "#f7f2ea"}
+              strokeOpacity={i === FOCUS ? 0.35 + w * 0.65 : w * 0.35}
+              strokeWidth={i === FOCUS ? 1 + w * 5 : 1 + w * 2}
+              strokeLinecap="round"
+              style={{ animationDelay: `${(i * 7 + j) * 18}ms` }}
+            />
+          ) : null,
+        ),
+      )}
+      {TOKENS.map((t, i) => (
+        <g key={t + i} className="art-token">
+          <text x={LEFT} y={Y0 + i * STEP} textAnchor="end" fill={i === FOCUS ? "#f09a4a" : "#f7f2ea"}>
+            {t}
+          </text>
+          <text x={RIGHT} y={Y0 + i * STEP} fill={i === 4 || i === 2 ? "#f7f2ea" : "#c9bfb1"}>
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x="48" y="712" className="art-label" fill="#c9bfb1">
+        Brighter line, more attention
+      </text>
+    </svg>
   );
 }
 
-interface HeroProps {
-  onCopyEmail: () => void;
-  motion: MotionToggleProps;
-}
-
-/** Names left and right, the photo card in the middle. On desktop the card
-    stays pinned while you scroll, swings right and flips to its badge side.
-    Where the scroll does not drive it, the button under the card flips it. */
-export function Hero({ onCopyEmail, motion }: HeroProps) {
-  const [flipped, setFlipped] = useState(false);
+/** Gradient panel with the headline, the attention drawing, and a blob card that
+    overlaps both and points recruiters to the work. */
+export function Hero() {
   return (
-    <section className="hero" id="hero">
-      <canvas className="hero-net" aria-hidden="true" />
-      <div className="hero-grid">
-        <div className="hero-side hero-side--left">
-          <p className="hero-label">Data Scientist, AI Engineer</p>
-          <h1 className="hero-name" aria-label={profile.name}>
-            <span className="mask" aria-hidden="true">
-              <span className="mask-inner">{profile.shortName}</span>
-            </span>
-          </h1>
-          <p className="hero-sub">Machine Learning &amp; NLP</p>
-        </div>
-
-        <div className="card-slot">
-          <div className="card-pin">
-            <div className="card-enter">
-              <div className="card-tilt">
-                <div className={`scroll-card${flipped ? " is-flipped" : ""}`}>
-                  <div className="scroll-card-face scroll-card-front">
-                    <img src={profile.photo} alt={`Portrait of ${profile.name}`} width={540} height={760} fetchPriority="high" />
-                    <span className="card-glare" aria-hidden="true" />
-                  </div>
-                  <div className="scroll-card-face scroll-card-back" inert={!flipped}>
-                    <CardBack onCopyEmail={onCopyEmail} />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <span className="hand-note" aria-hidden="true">
-              that’s me!
-              <svg viewBox="0 0 60 40">
-                <path d="M4 6c14 2 30 10 40 26M44 32l-9-2M44 32l1-9" />
-              </svg>
-            </span>
-          </div>
-          <button type="button" className="btn card-flip" onClick={() => setFlipped((f) => !f)}>
-            {flipped ? "Show my photo" : "Show my details"}
-          </button>
-        </div>
-
-        <div className="hero-side hero-side--right">
-          <p className="hero-label">{profile.status}</p>
-          <p className="hero-name" aria-hidden="true">
-            <span className="mask">
-              <span className="mask-inner">{profile.lastName}</span>
-            </span>
-          </p>
-          <p className="hero-sub">
-            {profile.location}, <Clock />
-          </p>
-        </div>
-      </div>
-      <MotionToggle {...motion} className="hero-motion" />
-    </section>
-  );
-}
-
-/** The main focus gets the dark card; the other four stay a plain list, so the
-    order of importance is visible. The pinned photo card rides on the right. */
-export function Services() {
-  const [lead, ...rest] = services;
-  return (
-    <section className="section services" id="services">
-      <div className="wrap services-wrap">
-        <h2 className="section-title">What I do best</h2>
-        <p className="section-lead reveal">
-          I build models, analyse data and put AI to work on real problems, with a soft spot for language.
+    <section className="hero glow" id="hero">
+      <div className="hero-panel">
+        <h1 className="hero-title split">
+          I build models that understand <mark className="hl">language.</mark>
+        </h1>
+        <p className="hero-sub">
+          {profile.name} is a Data Scientist and AI Engineer in {profile.location}, focused on machine learning, NLP and large language
+          models.
         </p>
+      </div>
 
-        <article className="service-lead reveal">
-          <p className="service-kicker">Main focus</p>
-          <h3>{lead.title}</h3>
-          <p className="service-text">{lead.text}</p>
-          <p className="service-tools">{lead.tools.join(", ")}</p>
-        </article>
+      <figure className="hero-art reveal">
+        <AttentionArt />
+      </figure>
 
-        <ul className="service-list">
-          {rest.map((s) => (
-            <li key={s.title} className="service-row reveal">
-              <h3>{s.title}</h3>
-              <div>
-                <p className="service-text">{s.text}</p>
-                <p className="service-tools">{s.tools.join(", ")}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+      <div className="hero-blob reveal">
+        <Squiggle className="hero-squiggle" />
+        <p className="blob-title">Looking for a data scientist?</p>
+        <p className="blob-text">{profile.status}: roles and projects in ML, NLP and analytics.</p>
+        <a href="#work" className="btn btn--sand">
+          See my work <Arrow />
+        </a>
       </div>
     </section>
   );

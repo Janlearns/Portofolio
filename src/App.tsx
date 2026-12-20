@@ -3,13 +3,12 @@ import type { Project } from "./types";
 import { projects as originalProjects } from "./data/projects";
 import { profile } from "./data/profile";
 import { matchesQuery, validateProject } from "./lib/projects";
-import { initMotion, scrollToTarget, setAmbientPaused, setScrollLock } from "./lib/motion";
+import { initMotion, scrollToTarget, setScrollLock } from "./lib/motion";
 import { Header } from "./components/Header";
-import { Hero, Services } from "./components/Hero";
-import { Preloader } from "./components/Preloader";
+import { Hero } from "./components/Hero";
+import { About, Services, ToolsBand } from "./components/About";
 import { Work } from "./components/Work";
-import { About } from "./components/About";
-import { Contact, Education, Footer } from "./components/Sections";
+import { Contact, Education, Footer, Outro } from "./components/Sections";
 import { ProjectModal } from "./components/ProjectModal";
 
 export function App() {
@@ -21,11 +20,7 @@ export function App() {
   const [toasts, setToasts] = useState<{ id: number; text: string }[]>([]);
   const searchRef = useRef<HTMLInputElement>(null);
 
-  const [paused, setPaused] = useState(false);
-  const motion = { paused, onToggle: () => setPaused((p) => !p) };
-
   useEffect(() => initMotion(), []);
-  useEffect(() => setAmbientPaused(paused), [paused]);
 
   // Projects added with the local admin (public/projects.json) appear first.
   useEffect(() => {
@@ -69,7 +64,7 @@ export function App() {
   const pickSkill = (skill: string) => {
     setQuery(skill);
     setFilter("all");
-    scrollToTarget("#work");
+    scrollToTarget("#allWork");
   };
 
   const modalOpen = modalIndex !== null;
@@ -80,19 +75,13 @@ export function App() {
       <a className="skip-link" href="#work">
         Skip to work
       </a>
-      <Preloader />
 
       <div className="page" inert={modalOpen}>
         <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
         <main id="top" inert={menuOpen}>
-          <Hero onCopyEmail={copyEmail} motion={motion} />
-          <Services />
-          <About
-            motion={motion}
-            isClickable={(skill) => projects.some((p) => matchesQuery(p, skill))}
-            onPickSkill={pickSkill}
-            onCopyEmail={copyEmail}
-          />
+          <Hero />
+          <About />
+          <ToolsBand isClickable={(skill) => projects.some((p) => matchesQuery(p, skill))} onPickSkill={pickSkill} />
           <Work
             projects={projects}
             visible={visible}
@@ -103,11 +92,13 @@ export function App() {
             onOpen={setModalIndex}
             searchRef={searchRef}
           />
+          <Services />
           <Education />
-          <Contact onCopyEmail={copyEmail} />
+          <Outro onCopyEmail={copyEmail} />
+          <Contact onNotify={toast} />
         </main>
         <div inert={menuOpen}>
-          <Footer onNotify={toast} />
+          <Footer />
         </div>
       </div>
 

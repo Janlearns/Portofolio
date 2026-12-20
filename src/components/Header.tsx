@@ -1,16 +1,15 @@
 import { useEffect, useRef } from "react";
 import { profile } from "../data/profile";
-import { Roll } from "./Icons";
 import { scrollToTarget } from "../lib/motion";
 
 // Same order as the sections on the page; the active-link logic relies on it.
-const NAV = [
-  { href: "#services", label: "Skills" },
+export const NAV = [
   { href: "#about", label: "About" },
   { href: "#work", label: "Work" },
+  { href: "#services", label: "Skills" },
   { href: "#education", label: "Education" },
+  { href: "#contact", label: "Contact" },
 ];
-const CONTACT = { href: "#contact", label: "Contact" };
 
 interface Props {
   menuOpen: boolean;
@@ -23,7 +22,6 @@ export function Header({ menuOpen, setMenuOpen }: Props) {
 
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", menuOpen);
-    document.body.style.overflow = menuOpen ? "hidden" : "";
     if (!menuOpen) return;
 
     const onKey = (event: KeyboardEvent) => {
@@ -43,7 +41,7 @@ export function Header({ menuOpen, setMenuOpen }: Props) {
         first.focus();
       }
     };
-    const onResize = () => innerWidth > 760 && setMenuOpen(false);
+    const onResize = () => innerWidth > 900 && setMenuOpen(false);
     document.addEventListener("keydown", onKey);
     addEventListener("resize", onResize);
     return () => {
@@ -53,23 +51,26 @@ export function Header({ menuOpen, setMenuOpen }: Props) {
   }, [menuOpen, setMenuOpen]);
 
   return (
-    <>
-      <div className="scroll-progress" aria-hidden="true" />
-      <header className="site-header" id="siteHeader">
+    <header className="site-header">
+      <div className="header-bar">
         <a href="#top" className="logo" aria-label={`${profile.name}, back to top`}>
           <span className="logo-mark" aria-hidden="true">
-            <svg viewBox="0 0 40 40">
-              <circle cx="20" cy="20" r="19" />
-              <circle className="eye" cx="14" cy="16" r="2.4" />
-              <circle className="eye" cx="26" cy="16" r="2.4" />
-              <path d="M12 24c2.2 3.4 5 5 8 5s5.8-1.6 8-5" />
-            </svg>
+            R
           </span>
           <span className="logo-word">{profile.name}</span>
         </a>
-        <a href={profile.cv} target="_blank" rel="noopener" className="header-cv text-link">
-          Read my CV
-        </a>
+
+        <nav className="nav" aria-label="Main navigation">
+          {NAV.map((item) => (
+            <a key={item.href} href={item.href} className="nav-link">
+              {item.label}
+            </a>
+          ))}
+          <a href={profile.cv} target="_blank" rel="noopener" className="nav-cv">
+            Read my CV
+          </a>
+        </nav>
+
         <button
           ref={toggleRef}
           type="button"
@@ -82,31 +83,18 @@ export function Header({ menuOpen, setMenuOpen }: Props) {
           <span className="menu-toggle-icon" aria-hidden="true">
             <i />
             <i />
+            <i />
           </span>
         </button>
-      </header>
-
-      {/* Floating pill nav pinned to the bottom of the screen (tablet & desktop) */}
-      <nav className="dock" aria-label="Main navigation">
-        <div className="dock-links">
-          {NAV.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
-              <Roll>{item.label}</Roll>
-            </a>
-          ))}
-        </div>
-        <a href={CONTACT.href} className="dock-me">
-          <img src={profile.photo} alt="" width={36} height={36} />
-          <span className="dock-cta">
-            <Roll>Contact me</Roll>
-          </span>
-        </a>
-      </nav>
+      </div>
 
       <div ref={panelRef} className="menu-panel" id="menuPanel" data-lenis-prevent aria-hidden={!menuOpen} inert={!menuOpen}>
         <nav aria-label="Mobile navigation">
-          {[...NAV, CONTACT].map((item) => (
-            <a key={item.href} href={item.href} className="menu-link"
+          {NAV.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="menu-link"
               onClick={(e) => {
                 e.preventDefault();
                 setMenuOpen(false);
@@ -128,6 +116,6 @@ export function Header({ menuOpen, setMenuOpen }: Props) {
           </a>
         </div>
       </div>
-    </>
+    </header>
   );
 }

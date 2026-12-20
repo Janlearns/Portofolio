@@ -2,42 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#eaeaea" />
+    <meta name="theme-color" content="#f7f2ea" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rayzan Fazri Ramdany | Data Scientist, AI Engineer</title>
     <meta name="description" content="Portfolio of Rayzan Fazri Ramdany, Data Scientist and AI Engineer in Bandung. Projects in NLP, LLMs, prediction and chatbots." />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23e27500' stroke='%23141617' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='16' r='2.4' fill='%23141617'/%3E%3Ccircle cx='26' cy='16' r='2.4' fill='%23141617'/%3E%3Cpath d='M12 24c2.2 3.4 5 5 8 5s5.8-1.6 8-5' fill='none' stroke='%23141617' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23f6b48a'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-family='Georgia,serif' font-size='24' fill='%2322201d'%3ER%3C/text%3E%3C/svg%3E" />
     <!-- Hero photo: same URL as profile.photo in src/data/profile.ts -->
-    <link rel="preload" as="image" href="https://cdn.corenexis.com/f/62XfbY2CcTp.jpeg" fetchpriority="high" />
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Clash Display + General Sans (Fontshare, free license) and Gloria Hallelujah for hand-written notes -->
-    <!-- One link per family: Fontshare only returns the first family of a combined request. -->
-    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" rel="stylesheet" />
-    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&display=swap" rel="stylesheet" />
-    <script>
-      /* Cover the page with the preloader before first paint. If the motion module never
-         takes over (script error, blocked), drop the cover so the page is never stuck. */
-      (function () {
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        try {
-          if (sessionStorage.getItem("hello-seen")) return;
-        } catch (e) {}
-        var html = document.documentElement;
-        html.classList.add("is-preloading");
-        var bail = function () {
-          if (!window.__motionPreloader) html.classList.remove("is-preloading");
-        };
-        document.addEventListener("DOMContentLoaded", function () {
-          setTimeout(bail, 1500);
-        });
-        setTimeout(function () {
-          html.classList.remove("is-preloading");
-        }, 12000);
-      })();
-    </script>
+    <!-- Newsreader (editorial serif), Barlow Condensed (labels), Caveat (hand-written notes) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Barlow+Condensed:wght@500;600&family=Caveat:wght@500..700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="root"></div>

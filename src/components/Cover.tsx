@@ -7,13 +7,14 @@ import { memo, type ReactNode } from "react";
 type Tone = { bg: string; fg: string; accent: string; soft: string };
 
 const TONES = {
-  ink: { bg: "#141617", fg: "#f3f3f3", accent: "#e27500", soft: "#3a3d3f" },
-  orange: { bg: "#e27500", fg: "#141617", accent: "#ffffff", soft: "#ee9a42" },
-  paper: { bg: "#ffffff", fg: "#141617", accent: "#e27500", soft: "#dedede" },
+  ink: { bg: "#22201d", fg: "#f7f2ea", accent: "#f09a4a", soft: "#45413b" },
+  orange: { bg: "#e27500", fg: "#22201d", accent: "#fff6ea", soft: "#ef9c4c" },
+  paper: { bg: "#fffaf3", fg: "#22201d", accent: "#e27500", soft: "#eadfce" },
+  sand: { bg: "#ecdcc4", fg: "#22201d", accent: "#c25f08", soft: "#dcc8aa" },
 } satisfies Record<string, Tone>;
 
 // Tones follow the position in the grid so neighbours never match; orange is one in four.
-const TONE_CYCLE = ["ink", "paper", "paper", "orange"] as const;
+const TONE_CYCLE = ["ink", "sand", "paper", "orange"] as const;
 
 function seeded(text: string) {
   let h = 2166136261;

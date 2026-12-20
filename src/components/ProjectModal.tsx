@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "../types";
 import { hasPage } from "../lib/projects";
-import { Roll } from "./Icons";
+import { Arrow } from "./Icons";
 import { Cover } from "./Cover";
 
 interface Props {
@@ -112,13 +112,13 @@ export function ProjectModal({ projects, visible, index, onChange, onClose }: Pr
           </p>
           <div className="modal-actions">
             {item?.githubLink && (
-              <a href={item.githubLink} target="_blank" rel="noopener" className="btn btn--dark">
-                <Roll>See the code on GitHub</Roll>
+              <a href={item.githubLink} target="_blank" rel="noopener" className="btn btn--ink">
+                See the code on GitHub <Arrow />
               </a>
             )}
             {item && hasPage(item) && (
-              <a href={item.link} target="_blank" rel="noopener" className="btn">
-                <Roll>Open the project page</Roll>
+              <a href={item.link} target="_blank" rel="noopener" className="btn btn--sand">
+                Open the project page
               </a>
             )}
           </div>

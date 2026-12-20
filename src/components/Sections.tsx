@@ -1,17 +1,20 @@
 import type { FormEvent } from "react";
 import { education, profile } from "../data/profile";
+import { NAV } from "./Header";
+import { Arrow, Icon } from "./Icons";
+import { Clock } from "./Clock";
 
-/** Experience-style list: big titles, period on the right; rows sharpen out of a blur on scroll. */
 export function Education() {
   return (
     <section className="section education" id="education">
       <div className="wrap">
-        <h2 className="section-title">Education</h2>
+        <p className="label label--box reveal">Learning</p>
+        <h2 className="section-title split">Education</h2>
         <div className="edu-list">
           {education.map((edu) => (
-            <article key={edu.school} className="edu-row blur-in">
+            <article key={edu.school} className="edu-row reveal">
               <div className="edu-side">
-                <p className="edu-type">{edu.type}</p>
+                <p className="label">{edu.type}</p>
                 <p className="edu-period">{edu.period}</p>
                 {"score" in edu && (
                   <p className="edu-score">
@@ -37,94 +40,69 @@ export function Education() {
   );
 }
 
-/** The one dark block on the page: it marks the moment we want the visitor to act. */
-export function Contact({ onCopyEmail }: { onCopyEmail: () => void }) {
-  const [linkedin, instagram, github] = profile.socials;
-  const rows = [
-    {
-      q: "Want to collaborate?",
-      links: [{ label: profile.email, href: `mailto:${profile.email}?subject=${encodeURIComponent("Hello from your portfolio")}` }],
-      copy: true,
-    },
-    {
-      q: "Want to say hi?",
-      links: [
-        { label: "LinkedIn", href: linkedin.url },
-        { label: "Instagram", href: instagram.url },
-      ],
-    },
-    { q: "Want to see the code?", links: [{ label: `github.com/${github.handle}`, href: github.url }] },
-  ];
+/** "Hey, I'm Rayzan.": the short intro that closes the page, with every link in one place. */
+export function Outro({ onCopyEmail }: { onCopyEmail: () => void }) {
   return (
-    <section className="section contact" id="contact">
-      <div className="contact-panel">
-        <h2 className="section-title contact-title">Got a role, a dataset or an idea?</h2>
-        <p className="hand-note hand-note--inline reveal">I’d like to hear about it</p>
-        <div className="contact-rows">
-          {rows.map((row) => (
-            <div key={row.q} className="contact-row blur-in">
-              <p className="contact-q">{row.q}</p>
-              <div className="contact-a">
-                {row.links.map((l) => (
-                  <a
-                    key={l.href}
-                    className="big-link"
-                    href={l.href}
-                    target={l.href.startsWith("mailto:") ? undefined : "_blank"}
-                    rel="noopener"
-                  >
-                    {l.label}
-                  </a>
-                ))}
-                {row.copy && (
-                  <button type="button" className="text-link" onClick={onCopyEmail}>
-                    Copy address
-                  </button>
-                )}
-              </div>
-            </div>
-          ))}
+    <section className="section outro" aria-labelledby="outroTitle">
+      <div className="wrap outro-grid">
+        <div className="outro-stamp" aria-hidden="true">
+          <span className="outro-stamp-r">R</span>
+          <span className="outro-stamp-note">thanks for reading!</span>
         </div>
+        <div className="outro-copy">
+          <h2 className="outro-title" id="outroTitle">
+            Hey, I’m {profile.shortName}.
+          </h2>
+          <span className="rule rule--left" aria-hidden="true" />
+          <p>
+            A Data Scientist and AI Engineer who likes language, careful evaluation and models that people can explain. Based in{" "}
+            {profile.location}, <Clock />.
+          </p>
+        </div>
+        <nav className="outro-nav" aria-label="Footer navigation">
+          <ul>
+            {NAV.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className="label">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul>
+            {profile.socials.map((s) => (
+              <li key={s.name}>
+                <a href={s.url} target="_blank" rel="noopener" className="label">
+                  <Icon name={s.icon} size={14} /> {s.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <div className="wrap outro-actions">
+        <button type="button" className="btn btn--sand" onClick={onCopyEmail}>
+          Copy my e-mail
+        </button>
+        <a href={profile.cv} target="_blank" rel="noopener" className="btn btn--sand">
+          Read my CV
+        </a>
+        <a href={profile.socials[0].url} target="_blank" rel="noopener" className="btn btn--sand">
+          Connect on LinkedIn
+        </a>
+        <a href="#top" className="text-link back-top">
+          Back to top
+        </a>
       </div>
     </section>
   );
 }
 
-/** Laurel wreath sticker drawn in SVG (two mirrored branches of leaves). */
-function Laurel({ top, bottom }: { top: string; bottom: string }) {
-  // Left branch: leaves climb the circle from the bottom (100°) to the upper left (235°),
-  // alternating between the outer and inner side of the stem.
-  const leaves = Array.from({ length: 10 }, (_, i) => {
-    const degrees = 106 + i * 14;
-    const outer = i % 2 === 0;
-    const radius = outer ? 55 : 45;
-    const a = (degrees * Math.PI) / 180;
-    return { x: 60 + Math.cos(a) * radius, y: 60 + Math.sin(a) * radius, turn: degrees + (outer ? 60 : 120) };
-  });
-  const branch = (
-    <g>
-      <path d="M55 109.7 A50 50 0 0 1 31.3 19" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      {leaves.map((l) => (
-        <ellipse key={l.turn} cx={l.x} cy={l.y} rx="7" ry="2.8" fill="currentColor" transform={`rotate(${l.turn} ${l.x} ${l.y})`} />
-      ))}
-    </g>
-  );
-  return (
-    <div className="laurel">
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        {branch}
-        <g transform="translate(120 0) scale(-1 1)">{branch}</g>
-      </svg>
-      <span className="laurel-top">{top}</span>{" "}
-      <span className="laurel-bottom">{bottom}</span>
-    </div>
-  );
-}
-
 const STATUSES = ["I have a project", "I am a recruiter"];
 
-/** "How can I help?" needs no server: submitting opens the visitor's e-mail app with everything filled in. */
-function HelpForm({ onNotify }: { onNotify: (text: string) => void }) {
+/** Dark closing block: "want to work together?" and a form that needs no server,
+    submitting opens the visitor's e-mail app with everything filled in. */
+export function Contact({ onNotify }: { onNotify: (text: string) => void }) {
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -145,22 +123,42 @@ function HelpForm({ onNotify }: { onNotify: (text: string) => void }) {
   };
 
   return (
-    <section className="help" id="help" aria-labelledby="helpTitle">
-      <div className="wrap help-grid">
-        <form className="help-form" onSubmit={submit}>
-          <h2 className="help-title" id="helpTitle">
-            How can I help?
+    <section className="contact" id="contact" aria-labelledby="contactTitle">
+      <svg className="wave wave--top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 60V30C260 2 520 0 760 20s440 32 680 4v36z" />
+      </svg>
+      <div className="wrap contact-grid">
+        <div className="contact-copy">
+          <p className="label">How can I help?</p>
+          <h2 className="script script--big" id="contactTitle">
+            want to work together?
           </h2>
-          <p className="help-lead">Tell me about your project, team or opportunity. Every field is required.</p>
+          <p className="contact-lead">Tell me about your project, team or opportunity. Every field is required.</p>
+          <ul className="contact-links">
+            <li>
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </li>
+            {profile.socials.map((s) => (
+              <li key={s.name}>
+                <a href={s.url} target="_blank" rel="noopener">
+                  {s.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-          <label className="field">
-            <span className="field-label">Your full name</span>
-            <input name="name" required autoComplete="name" placeholder="Your name" maxLength={120} />
-          </label>
-          <label className="field">
-            <span className="field-label">Your role</span>
-            <input name="role" required autoComplete="organization-title" placeholder="Founder, recruiter, lecturer" maxLength={120} />
-          </label>
+        <form className="help-form" onSubmit={submit}>
+          <div className="field-row">
+            <label className="field">
+              <span className="field-label">Your full name</span>
+              <input name="name" required autoComplete="name" placeholder="Your name" maxLength={120} />
+            </label>
+            <label className="field">
+              <span className="field-label">Your role</span>
+              <input name="role" required autoComplete="organization-title" placeholder="Founder, recruiter, lecturer" maxLength={120} />
+            </label>
+          </div>
           <label className="field">
             <span className="field-label">Your e-mail address</span>
             <input name="email" type="email" required autoComplete="email" placeholder="email@example.com" maxLength={200} />
@@ -178,35 +176,25 @@ function HelpForm({ onNotify }: { onNotify: (text: string) => void }) {
             <span className="field-label">More info</span>
             <textarea name="info" required rows={3} placeholder="The goal, a link, the timeline" maxLength={3000} />
           </label>
-          <button type="submit" className="help-submit">
-            Write the e-mail
+          <button type="submit" className="btn btn--accent help-submit">
+            Write the e-mail <Arrow />
           </button>
           <p className="help-note">This opens your e-mail app with the message filled in. Nothing is sent until you press send there.</p>
         </form>
-
-        <figure className="help-card">
-          <img src={profile.photo} alt={`Portrait of ${profile.name}`} width={540} height={760} loading="lazy" />
-          <Laurel top="Open to" bottom="Work" />
-          <figcaption>
-            <p>If my work fits what you need, send me a note with the goal, the timeline and when you want to start.</p>
-            <span className="help-sign">{profile.name}</span>
-          </figcaption>
-        </figure>
       </div>
     </section>
   );
 }
 
-export function Footer({ onNotify }: { onNotify: (text: string) => void }) {
+export function Footer() {
   return (
     <footer className="site-footer">
-      <HelpForm onNotify={onNotify} />
-      <div className="wrap footer-meta">
+      <div className="wrap footer-bar">
         <span>
           © {new Date().getFullYear()} {profile.name}
         </span>
         <a href="#top" className="text-link">
-          Back to top
+          Back to top <Arrow />
         </a>
       </div>
     </footer>

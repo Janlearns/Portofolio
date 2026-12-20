@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties, type RefObject } from "react";
 import type { Project } from "../types";
 import { hasPage } from "../lib/projects";
-import { Icon, Roll } from "./Icons";
+import { Arrow, Icon, Squiggle } from "./Icons";
 import { Cover } from "./Cover";
 import { scrollToTarget } from "../lib/motion";
 
@@ -16,35 +16,38 @@ interface Props {
   searchRef: RefObject<HTMLInputElement | null>;
 }
 
-/** Collapsed grid: four usable tiles, then a faded row that hints at the rest. */
-const PREVIEW = 4;
-const PEEK = 2;
+const PREVIEW = 6;
 
-interface TileProps {
-  item: Project;
-  index: number;
-  order: number;
-  peek: boolean;
-  onOpen: (index: number) => void;
+/** Three projects pinned up like prints, each with a paper label. Opens the project. */
+function Featured({ projects, onOpen }: { projects: Project[]; onOpen: (i: number) => void }) {
+  const picks = projects.slice(0, 3);
+  return (
+    <div className="collage">
+      {picks.map((p, i) => (
+        <button key={p.title + i} type="button" className={`print print--${i + 1}`} onClick={() => onOpen(i)} aria-label={`Open ${p.title}`}>
+          <Cover title={p.title} category={p.category} slot={i} />
+          <span className="tag tag--name">{p.title}</span>
+          <span className="tag tag--cat">{p.category}</span>
+        </button>
+      ))}
+    </div>
+  );
 }
 
-function Tile({ item, index, order, peek, onOpen }: TileProps) {
+function Tile({ item, index, order, onOpen }: { item: Project; index: number; order: number; onOpen: (i: number) => void }) {
   return (
-    <article className={`tile${peek ? " tile--peek" : ""}`} inert={peek} style={{ "--delay": `${(order % 2) * 80}ms` } as CSSProperties}>
+    <article className="tile" style={{ "--delay": `${(order % 3) * 70}ms` } as CSSProperties}>
       <button type="button" className="tile-media" onClick={() => onOpen(index)} aria-label={`Open ${item.title}`}>
         <Cover title={item.title} category={item.category} slot={order} />
-        <span className="tile-view" aria-hidden="true">
-          View
-        </span>
       </button>
       <div className="tile-caption">
         <div>
+          <p className="label tile-cat">{item.category}</p>
           <h3 className="tile-title">
             <button type="button" onClick={() => onOpen(index)}>
               {item.title}
             </button>
           </h3>
-          <span className="tile-cat">{item.category}</span>
         </div>
         <div className="tile-links">
           {item.githubLink && (
@@ -54,7 +57,7 @@ function Tile({ item, index, order, peek, onOpen }: TileProps) {
           )}
           {hasPage(item) && (
             <a href={item.link} target="_blank" rel="noopener" className="tile-link" aria-label={`Open the ${item.title} page in a new tab`}>
-              <svg viewBox="0 0 16 16" width={14} height={14} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width={14} height={14} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                 <path d="M4 12 12 4M5.5 4H12v6.5" />
               </svg>
             </a>
@@ -88,8 +91,9 @@ export function Work({ projects, visible, filter, setFilter, query, setQuery, on
   }, [searchRef]);
 
   const filtered = filter !== "all" || !!query;
-  const collapsed = !expanded && !filtered && visible.length > PREVIEW + PEEK;
-  const shown = collapsed ? visible.slice(0, PREVIEW + PEEK) : visible;
+  const collapsed = !expanded && !filtered && visible.length > PREVIEW;
+  const shown = collapsed ? visible.slice(0, PREVIEW) : visible;
+  const kinds = categories.slice(1, 5).map(([c]) => c.toLowerCase());
 
   const reset = () => {
     setQuery("");
@@ -98,50 +102,60 @@ export function Work({ projects, visible, filter, setFilter, query, setQuery, on
   };
 
   return (
-    <section className="section work" id="work">
-      <div className="wrap">
-        <div className="section-head">
-          <h2 className="section-title">Selected work</h2>
-          <p className="section-note reveal" role="status" aria-live="polite">
-            {filtered ? `Showing ${visible.length} of ${projects.length} projects.` : "Models, experiments and things that talk back."}
-          </p>
+    <section className="work" id="work">
+      <div className="work-feature glow">
+        <svg className="wave wave--top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 60V20C300 50 620 54 900 30s400-34 540-10v40z" />
+        </svg>
+        <div className="wrap feature-grid">
+          <div className="feature-copy">
+            <p className="label label--box reveal">Selected work</p>
+            <h2 className="section-title section-title--italic split">Models, experiments and things that talk back</h2>
+            <Squiggle className="feature-squiggle" />
+            <p className="feature-text reveal">
+              {projects.length} projects so far, in {kinds.join(", ")} and more. Pick one to read what it does and see the code.
+            </p>
+            <a href="#allWork" className="btn btn--ink reveal">
+              Browse every project <Arrow />
+            </a>
+          </div>
+          <Featured projects={projects} onOpen={onOpen} />
         </div>
+        <svg className="wave wave--bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0v34c280-30 560-30 840-6s420 30 600 6V0z" />
+        </svg>
+      </div>
 
+      <div className="wrap all-work" id="allWork">
         <div className="work-controls reveal">
           <div className="filter-pills" role="group" aria-label="Filter projects by category">
             {categories.map(([category, count]) => (
-              <button
-                key={category}
-                type="button"
-                className="pill"
-                aria-pressed={category === filter}
-                onClick={() => setFilter(category)}
-              >
+              <button key={category} type="button" className="pill" aria-pressed={category === filter} onClick={() => setFilter(category)}>
                 {category === "all" ? "All" : category} <span className="pill-count">{count}</span>
               </button>
             ))}
           </div>
-          <div className="search-wrap">
-            <label className="search">
-              <span className="search-label">Search</span>
-              <input
-                ref={searchRef}
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={(e) => e.key === "Escape" && setQuery("")}
-                placeholder="PyTorch, CNN, RAG"
-                aria-keyshortcuts="/"
-              />
-              <kbd aria-hidden="true">/</kbd>
-            </label>
-            {filtered && visible.length > 0 && (
-              <button type="button" className="text-link" onClick={reset}>
-                Reset
-              </button>
-            )}
-          </div>
+          <label className="search">
+            <span className="label">Search</span>
+            <input
+              ref={searchRef}
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => e.key === "Escape" && setQuery("")}
+              placeholder="PyTorch, CNN, RAG"
+              aria-keyshortcuts="/"
+            />
+          </label>
         </div>
+        <p className="work-status" role="status" aria-live="polite">
+          {filtered ? `Showing ${visible.length} of ${projects.length} projects.` : ""}
+          {filtered && visible.length > 0 && (
+            <button type="button" className="text-link" onClick={reset}>
+              Clear the filter
+            </button>
+          )}
+        </p>
 
         {visible.length === 0 ? (
           <div className="work-empty">
@@ -149,45 +163,36 @@ export function Work({ projects, visible, filter, setFilter, query, setQuery, on
               No project matches{query ? ` “${query}”` : ""}
               {filter !== "all" ? ` in ${filter}` : ""}.
             </p>
-            <button type="button" className="btn btn--dark" onClick={reset}>
-              <Roll>Show every project</Roll>
+            <button type="button" className="btn btn--ink" onClick={reset}>
+              Show every project
             </button>
           </div>
         ) : (
-          <div className={`work-grid-wrap${collapsed ? " is-faded" : ""}`}>
-            <div className="work-grid">
-              {shown.map((index, order) => (
-                <Tile
-                  key={projects[index].title + index}
-                  item={projects[index]}
-                  index={index}
-                  order={order}
-                  peek={collapsed && order >= PREVIEW}
-                  onOpen={onOpen}
-                />
-              ))}
-            </div>
-            {collapsed && (
-              <div className="work-more">
-                <p className="work-more-kicker">there’s more</p>
-                <button type="button" className="work-more-btn" onClick={() => setExpanded(true)}>
-                  See all {visible.length} projects
-                </button>
-              </div>
-            )}
+          <div className="work-grid">
+            {shown.map((index, order) => (
+              <Tile key={projects[index].title + index} item={projects[index]} index={index} order={order} onOpen={onOpen} />
+            ))}
           </div>
         )}
-        {expanded && !filtered && visible.length > PREVIEW + PEEK && (
-          <div className="work-less">
+
+        {collapsed && (
+          <div className="work-more">
+            <button type="button" className="btn btn--sand" onClick={() => setExpanded(true)}>
+              See all {visible.length} projects <Arrow />
+            </button>
+          </div>
+        )}
+        {expanded && !filtered && visible.length > PREVIEW && (
+          <div className="work-more">
             <button
               type="button"
-              className="btn"
+              className="btn btn--sand"
               onClick={() => {
                 setExpanded(false);
-                scrollToTarget("#work");
+                scrollToTarget("#allWork");
               }}
             >
-              <Roll>Show fewer projects</Roll>
+              Show fewer projects
             </button>
           </div>
         )}
