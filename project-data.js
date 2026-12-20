@@ -1,6 +1,6 @@
 /* Shared validation for the editor and public portfolio. */
 window.ProjectData = {
-  categories: ['Prediction', 'Model', 'Chatbot', 'NLP', 'RAG', 'Recommender System'],
+  categories: ['Prediction', 'Model', 'Chatbot', 'NLP', 'RAG', 'Recommender System', 'Web', 'Wallpaper'],
   validate(value) {
     if (!value || typeof value !== 'object') throw new Error('Data project tidak valid.');
     const result = {};
