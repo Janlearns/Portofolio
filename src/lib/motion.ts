@@ -84,7 +84,7 @@ function initSplitHeadings() {
 /* ── The hero photo and the prints drift a little slower than the page ── */
 function initDrift() {
   gsap.to(".hero-art-svg", {
-    yPercent: 8,
+    yPercent: 4,
     ease: "none",
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
   });

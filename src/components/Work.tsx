@@ -25,7 +25,7 @@ function Featured({ projects, onOpen }: { projects: Project[]; onOpen: (i: numbe
     <div className="collage">
       {picks.map((p, i) => (
         <button key={p.title + i} type="button" className={`print print--${i + 1}`} onClick={() => onOpen(i)} aria-label={`Open ${p.title}`}>
-          <Cover title={p.title} category={p.category} slot={i} />
+          <Cover title={p.title} category={p.category} cover={p.cover} slot={i} />
           <span className="tag tag--name">{p.title}</span>
           <span className="tag tag--cat">{p.category}</span>
         </button>
@@ -38,7 +38,7 @@ function Tile({ item, index, order, onOpen }: { item: Project; index: number; or
   return (
     <article className="tile" style={{ "--delay": `${(order % 3) * 70}ms` } as CSSProperties}>
       <button type="button" className="tile-media" onClick={() => onOpen(index)} aria-label={`Open ${item.title}`}>
-        <Cover title={item.title} category={item.category} slot={order} />
+        <Cover title={item.title} category={item.category} cover={item.cover} slot={order} />
       </button>
       <div className="tile-caption">
         <div>

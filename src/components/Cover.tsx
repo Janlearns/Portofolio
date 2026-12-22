@@ -1,10 +1,10 @@
 import { memo, type ReactNode } from "react";
+import { coverFor } from "../lib/covers";
+import { between, EXTRA_MOTIFS, type Motif, type Rng, type Tone } from "./coverMotifs";
 
 /* Project covers drawn in code, so the grid shares one palette instead of mixing
    unrelated stock thumbnails. The category picks the tone and the motif; the title
    seeds the details, so two projects in one category still look different. */
-
-type Tone = { bg: string; fg: string; accent: string; soft: string };
 
 const TONES = {
   ink: { bg: "#22201d", fg: "#f7f2ea", accent: "#f09a4a", soft: "#45413b" },
@@ -25,9 +25,6 @@ function seeded(text: string) {
     return ((h ^= h >>> 16) >>> 0) / 4294967296;
   };
 }
-
-type Rng = () => number;
-const between = (r: Rng, min: number, max: number) => min + r() * (max - min);
 
 function prediction(r: Rng, t: Tone) {
   return r() < 0.5 ? predictionLine(r, t) : predictionBars(r, t);
@@ -209,20 +206,20 @@ function scatter(r: Rng, t: Tone) {
   );
 }
 
-const MOTIFS: Record<string, (r: Rng, t: Tone) => ReactNode> = {
-  prediction: prediction,
-  model: model,
-  chatbot: chatbot,
-  nlp: nlp,
-  rag: rag,
-  "recommender system": recommender,
-};
+const MOTIFS: Record<string, Motif> = { prediction, model, chatbot, nlp, rag, recommender, scatter, ...EXTRA_MOTIFS };
 
-export const Cover = memo(function Cover({ title, category, slot }: { title: string; category: string; slot: number }) {
-  const key = category.toLowerCase().trim();
+interface CoverProps {
+  title: string;
+  category: string;
+  slot: number;
+  /** Drawing picked in the admin form; without it the category decides. */
+  cover?: string;
+}
+
+export const Cover = memo(function Cover({ title, category, slot, cover }: CoverProps) {
   const r = seeded(title);
   const tone = TONES[TONE_CYCLE[slot % TONE_CYCLE.length]];
-  const motif = MOTIFS[key] ?? scatter;
+  const motif = MOTIFS[coverFor(category, cover)] ?? scatter;
   return (
     <svg className="cover" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="640" height="400" fill={tone.bg} />

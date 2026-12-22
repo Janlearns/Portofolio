@@ -19,15 +19,14 @@ const STEP = 72;
 const LEFT = 150;
 const RIGHT = 390;
 
-/** Ink panel in the portrait's place: the headline sentence as an attention map. */
+/** The headline sentence as an attention map, drawn straight onto the hero gradient. */
 function AttentionArt() {
   return (
-    <svg className="hero-art-svg" viewBox="0 0 540 760" role="img" aria-label="The sentence “I build models that understand language” drawn as an attention map: the word language connects most strongly to understand and models.">
-      <rect width="540" height="760" fill="#22201d" />
-      <text x="48" y="84" className="art-label" fill="#c9bfb1">
+    <svg className="hero-art-svg" viewBox="-16 0 572 760" role="img" aria-label="The sentence “I build models that understand language” drawn as an attention map: the word language connects most strongly to understand and models.">
+      <text x="48" y="84" className="art-label" fill="#3a3631">
         How a model reads this line
       </text>
-      <line x1="48" y1="104" x2="160" y2="104" stroke="#7a7168" />
+      <line x1="48" y1="104" x2="160" y2="104" stroke="#22201d" />
       {WEIGHTS.map((row, i) =>
         row.map((w, j) =>
           w > 0 ? (
@@ -38,8 +37,8 @@ function AttentionArt() {
               y1={Y0 + i * STEP - 9}
               x2={RIGHT - 14}
               y2={Y0 + j * STEP - 9}
-              stroke={i === FOCUS ? "#f09a4a" : "#f7f2ea"}
-              strokeOpacity={i === FOCUS ? 0.35 + w * 0.65 : w * 0.35}
+              stroke={i === FOCUS ? "#b8500a" : "#22201d"}
+              strokeOpacity={i === FOCUS ? 0.35 + w * 0.65 : w * 0.3}
               strokeWidth={i === FOCUS ? 1 + w * 5 : 1 + w * 2}
               strokeLinecap="round"
               style={{ animationDelay: `${(i * 7 + j) * 18}ms` }}
@@ -49,16 +48,16 @@ function AttentionArt() {
       )}
       {TOKENS.map((t, i) => (
         <g key={t + i} className="art-token">
-          <text x={LEFT} y={Y0 + i * STEP} textAnchor="end" fill={i === FOCUS ? "#f09a4a" : "#f7f2ea"}>
+          <text x={LEFT} y={Y0 + i * STEP} textAnchor="end" fill={i === FOCUS ? "#8a3f06" : "#22201d"}>
             {t}
           </text>
-          <text x={RIGHT} y={Y0 + i * STEP} fill={i === 4 || i === 2 ? "#f7f2ea" : "#c9bfb1"}>
+          <text x={RIGHT} y={Y0 + i * STEP} fill={i === 4 || i === 2 ? "#22201d" : "#544d45"}>
             {t}
           </text>
         </g>
       ))}
-      <text x="48" y="712" className="art-label" fill="#c9bfb1">
-        Brighter line, more attention
+      <text x="48" y="712" className="art-label" fill="#3a3631">
+        Thicker line, more attention
       </text>
     </svg>
   );

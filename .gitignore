@@ -3,6 +3,7 @@
 /admin.css
 /admin.js
 /manage.py
+/admin/
 
 # Pengaturan editor dan cache Python
 /.vscode/

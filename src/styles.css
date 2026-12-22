@@ -458,12 +458,14 @@ h3 {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr;
   min-height: min(880px, calc(100svh - var(--header-h)));
   margin-bottom: 120px;
 }
 .hero-panel {
-  align-self: start;
-  padding: clamp(56px, 7vw, 104px) clamp(20px, 3vw, 40px) 40px clamp(var(--gutter), 7vw, 120px);
+  position: relative;
+  z-index: 1;
+  padding: clamp(36px, 8vh, 104px) clamp(20px, 3vw, 40px) 20px clamp(var(--gutter), 7vw, 120px);
 }
 .hero-title {
   font-size: clamp(2.7rem, 4.6vw, 4.9rem);
@@ -475,18 +477,19 @@ h3 {
   --hl: #fbe6cf;
 }
 .hero-sub {
-  max-width: 34ch;
+  max-width: 42ch;
   margin: 24px 0 0;
   font-size: 18px;
 }
 /* The face lives in About; the hero shows the headline as an attention map instead. */
 .hero-art {
   position: relative;
-  margin: 24px 0 0;
-  overflow: hidden;
-  background: var(--ink);
+  grid-column: 2;
+  grid-row: 1 / 3;
+  margin: 0;
 }
-/* Desktop: the hero's min-height sets the panel; the drawing fits inside it on ink. */
+/* Desktop: the hero sets the height and the drawing fits inside it. No panel behind it:
+   one gradient runs across the whole hero. */
 .hero-art-svg {
   position: absolute;
   inset: 0;
@@ -517,18 +520,22 @@ h3 {
     stroke-dashoffset: 0;
   }
 }
+/* In the grid, under the text: it can overlap the drawing but never the copy. */
 .hero-blob {
-  position: absolute;
-  left: clamp(40px, 18vw, 300px);
-  bottom: -80px;
+  position: relative;
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  justify-self: end;
   z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: clamp(330px, 30vw, 420px);
-  aspect-ratio: 1.08;
-  padding: 40px 48px;
+  width: clamp(320px, 28vw, 400px);
+  aspect-ratio: 1.22;
+  margin: 0 -48px -36px 0;
+  padding: 32px 44px;
   border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
   background: var(--paper);
   text-align: center;
@@ -1544,27 +1551,34 @@ h3 {
   }
   .hero {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     min-height: 0;
     margin-bottom: 40px;
+    padding-bottom: 48px;
+    overflow: clip;
   }
   .hero-panel {
     padding: 56px var(--gutter) 40px;
   }
+  .hero-art,
+  .hero-blob {
+    grid-column: 1;
+    grid-row: auto;
+  }
   .hero-art {
-    margin: 0;
+    padding: 0 0 70px;
   }
   .hero-art-svg {
-    position: static;
+    position: relative;
+    inset: auto;
     width: min(100%, 560px);
     height: auto;
     margin: 0 auto;
   }
   .hero-blob {
-    position: relative;
-    left: auto;
-    bottom: auto;
+    justify-self: center;
     width: min(92%, 400px);
-    margin: -110px auto 0;
+    margin: -80px 0 0;
   }
   .hero-squiggle {
     left: auto;

@@ -18,13 +18,13 @@ npm run build    # cek TypeScript + build ke folder dist/
 - `src/components/` — bagian-bagian halaman (Header, Hero, Work, About, dll.)
 - `src/styles.css` — semua gaya
 
-## Menambah project dari lokal
+## Menambah project
 
-1. Jalankan `python manage.py` (Python 3).
-2. Buka http://127.0.0.1:8000/admin.html, isi form, lalu klik **Simpan project**.
-3. Data tersimpan di `public/projects.json`; foto yang diunggah ada di `public/uploads/`.
-4. Lihat hasilnya dengan `npm run dev`.
-5. Commit dan push `public/projects.json` (dan `public/uploads/` jika ada).
+1. Jalankan `npm run admin`. Form terbuka di browser (folder `admin/` hanya ada di laptop pemilik, tidak ikut ke GitHub).
+2. Isi link GitHub, dokumen (file atau link), dan kategori, lalu klik **Simpan dan tayangkan**.
+3. Data tersimpan di `public/projects.json`, file dokumen di `public/docs/`. Form hanya meng-commit dan push kedua lokasi itu.
+
+Gambar project digambar oleh `src/components/coverMotifs.tsx`; daftar nama dan kata kuncinya ada di `src/lib/covers.ts`.
 
 ## Deploy ke GitHub Pages
 

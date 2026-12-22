@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "../types";
-import { hasPage } from "../lib/projects";
+import { hasPage, isDocument } from "../lib/projects";
 import { Arrow } from "./Icons";
 import { Cover } from "./Cover";
 
@@ -99,7 +99,7 @@ export function ProjectModal({ projects, visible, index, onChange, onClose }: Pr
               onError={() => setBrokenImage(item.image)}
             />
           ) : (
-            item && <Cover title={item.title} category={item.category} slot={Math.max(position, 0)} />
+            item && <Cover title={item.title} category={item.category} cover={item.cover} slot={Math.max(position, 0)} />
           )}
         </div>
         <div className="modal-body">
@@ -118,7 +118,7 @@ export function ProjectModal({ projects, visible, index, onChange, onClose }: Pr
             )}
             {item && hasPage(item) && (
               <a href={item.link} target="_blank" rel="noopener" className="btn btn--sand">
-                Open the project page
+                {isDocument(item) ? "Open the document" : "Open the project page"}
               </a>
             )}
           </div>
