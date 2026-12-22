@@ -1,4 +1,5 @@
 import type { IconName } from "../components/Icons";
+import type { EducationItem } from "../types";
 
 export const profile = {
   name: "Rayzan Fazri Ramdany",
@@ -38,7 +39,7 @@ export const principles = [
   { title: "Ship, learn, repeat", text: "I share small experiments early and improve them often." },
 ];
 
-export const education = [
+export const education: EducationItem[] = [
   {
     type: "Bachelor’s degree (S1)",
     period: "Semester 7",

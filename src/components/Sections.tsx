@@ -1,5 +1,6 @@
 import type { FormEvent } from "react";
-import { education, profile } from "../data/profile";
+import { profile } from "../data/profile";
+import { certificates, cvUrl, education } from "../data/extras";
 import { NAV } from "./Header";
 import { Arrow, Icon } from "./Icons";
 import { Clock } from "./Clock";
@@ -12,29 +13,55 @@ export function Education() {
         <h2 className="section-title split">Education</h2>
         <div className="edu-list">
           {education.map((edu) => (
-            <article key={edu.school} className="edu-row reveal">
+            <article key={edu.school + edu.program} className="edu-row reveal">
               <div className="edu-side">
                 <p className="label">{edu.type}</p>
                 <p className="edu-period">{edu.period}</p>
-                {"score" in edu && (
+                {(edu.score || edu.certificate) && (
                   <p className="edu-score">
-                    Score <strong>{edu.score}</strong>
-                    <a className="text-link" href={edu.certificate} target="_blank" rel="noopener noreferrer">
-                      See the certificate
-                    </a>
+                    {edu.score && (
+                      <>
+                        Score <strong>{edu.score}</strong>
+                      </>
+                    )}
+                    {edu.certificate && (
+                      <a className="text-link" href={edu.certificate} target="_blank" rel="noopener noreferrer" aria-label={`See the certificate: ${edu.program}`}>
+                        See the certificate
+                      </a>
+                    )}
                   </p>
                 )}
               </div>
               <div className="edu-main">
                 <h3 className="edu-program">{edu.program}</h3>
                 <p className="edu-school">{edu.school}</p>
-                <p className="edu-tags">
-                  <span>{edu.sideLabel}:</span> {edu.tags.join(", ")}
-                </p>
+                {edu.tags.length > 0 && (
+                  <p className="edu-tags">
+                    <span>{edu.sideLabel}:</span> {edu.tags.join(", ")}
+                  </p>
+                )}
               </div>
             </article>
           ))}
         </div>
+        {certificates.length > 0 && (
+          <div className="certs">
+            <h3 className="certs-title reveal">Certificates</h3>
+            <ul className="cert-list">
+              {certificates.map((c) => (
+                <li key={c.title + c.issuer} className="cert reveal">
+                  <p className="cert-name">{c.title}</p>
+                  <p className="cert-meta">{[c.issuer, c.year].filter(Boolean).join(", ")}</p>
+                  {c.link && (
+                    <a className="text-link" href={c.link} target="_blank" rel="noopener noreferrer" aria-label={`See the certificate: ${c.title}`}>
+                      See the certificate
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -84,7 +111,7 @@ export function Outro({ onCopyEmail }: { onCopyEmail: () => void }) {
         <button type="button" className="btn btn--sand" onClick={onCopyEmail}>
           Copy my e-mail
         </button>
-        <a href={profile.cv} target="_blank" rel="noopener" className="btn btn--sand">
+        <a href={cvUrl} target="_blank" rel="noopener" className="btn btn--sand">
           Read my CV
         </a>
         <a href={profile.socials[0].url} target="_blank" rel="noopener" className="btn btn--sand">

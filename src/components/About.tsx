@@ -1,4 +1,5 @@
-import { profile, services, skillRows } from "../data/profile";
+import { profile, services } from "../data/profile";
+import { cvUrl, tools } from "../data/extras";
 import { Arrow, Squiggle } from "./Icons";
 
 /** "hey there!": the portrait with the name-badge sticker, and the story. */
@@ -32,7 +33,7 @@ export function About() {
             <li>{profile.role}</li>
             <li>{profile.status}</li>
           </ul>
-          <a href={profile.cv} target="_blank" rel="noopener" className="btn btn--accent reveal">
+          <a href={cvUrl} target="_blank" rel="noopener" className="btn btn--accent reveal">
             Read my CV <Arrow />
           </a>
         </div>
@@ -45,7 +46,6 @@ const TOOL_STYLES = ["t-serif", "t-caps", "t-italic", "t-bold"];
 
 /** Wavy band in place of a press bar: the tools, each one filters the work below. */
 export function ToolsBand({ isClickable, onPickSkill }: { isClickable: (skill: string) => boolean; onPickSkill: (s: string) => void }) {
-  const tools = [...new Set(skillRows.flat())];
   return (
     <section className="band" aria-labelledby="toolsTitle">
       <svg className="wave wave--top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">

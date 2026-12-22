@@ -1110,6 +1110,34 @@ h3 {
   color: var(--ink);
 }
 
+.certs {
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.certs-title {
+  margin-bottom: 24px;
+  font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+  font-weight: 300;
+}
+.cert-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 28px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cert-name {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.cert-meta {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
 /* ══ OUTRO ══ */
 .outro-grid {
   display: grid;

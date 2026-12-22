@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { profile } from "../data/profile";
+import { cvUrl } from "../data/extras";
 import { scrollToTarget } from "../lib/motion";
 
 // Same order as the sections on the page; the active-link logic relies on it.
@@ -66,7 +67,7 @@ export function Header({ menuOpen, setMenuOpen }: Props) {
               {item.label}
             </a>
           ))}
-          <a href={profile.cv} target="_blank" rel="noopener" className="nav-cv">
+          <a href={cvUrl} target="_blank" rel="noopener" className="nav-cv">
             Read my CV
           </a>
         </nav>
@@ -111,7 +112,7 @@ export function Header({ menuOpen, setMenuOpen }: Props) {
               {s.name}
             </a>
           ))}
-          <a href={profile.cv} target="_blank" rel="noopener">
+          <a href={cvUrl} target="_blank" rel="noopener">
             Read my CV
           </a>
         </div>
