@@ -1,5 +1,14 @@
 [
   {
+    "title": "Cyberbullying Detection Dari Komentar Youtube Konten",
+    "category": "Classification",
+    "description": "Proyek ini melatih IndoBERT dan IndoBERTweet untuk mengenali komentar cyberbullying, lalu mengujinya pada komentar YouTube baru yang diambil langsung lewat YouTube Data API.",
+    "image": "",
+    "link": "https://drive.google.com/file/d/1U0R8OAxi2p6Vg3lZqnMWqsOMHRo5fxMK/view?usp=priview",
+    "githubLink": "https://github.com/Janlearns/Cyberbullying_Detection_dari_komentar_youtube_konten",
+    "cover": "prediction"
+  },
+  {
     "title": "Information Detection",
     "category": "Prediction",
     "description": "CekFakta adalah prototipe sistem pemeriksaan informasi berbasis bukti yang membantu pengguna menilai suatu klaim dengan mencari sumber di internet, membaca artikel terkait, dan membandingkan isi sumber dengan klaim menggunakan Natural Language Inference (NLI). Sistem juga mendukung OCR untuk membaca teks dari gambar serta dapat digunakan melalui aplikasi desktop dan ekstensi browser.",
