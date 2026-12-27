@@ -72,7 +72,7 @@ export function Outro({ onCopyEmail }: { onCopyEmail: () => void }) {
   return (
     <section className="section outro" aria-labelledby="outroTitle">
       <div className="wrap outro-grid">
-        <div className="outro-stamp" aria-hidden="true">
+        <div className="outro-stamp reveal" aria-hidden="true">
           <span className="outro-stamp-r">R</span>
           <span className="outro-stamp-note">thanks for reading!</span>
         </div>
@@ -157,7 +157,7 @@ export function Contact({ onNotify }: { onNotify: (text: string) => void }) {
       <div className="wrap contact-grid">
         <div className="contact-copy">
           <p className="label">How can I help?</p>
-          <h2 className="script script--big" id="contactTitle">
+          <h2 className="script script--big reveal" id="contactTitle">
             want to work together?
           </h2>
           <p className="contact-lead">Tell me about your project, team or opportunity. Every field is required.</p>

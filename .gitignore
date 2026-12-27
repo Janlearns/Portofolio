@@ -20,6 +20,22 @@ Thumbs.db
 /.claude/
 /.codex/
 /.agents/
+/.augment/
+/.codebuddy/
+/.codewhale/
+/.continue/
+/.cursor/
+/.factory/
+/.gemini/
+/.github/prompts/
+/.kilocode/
+/.kiro/
+/.opencode/
+/.qoder/
+/.roo/
+/.trae/
+/.warp/
+/.windsurf/
 /CLAUDE.md
 /AGENTS.md
 

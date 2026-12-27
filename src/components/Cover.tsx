@@ -223,7 +223,7 @@ export const Cover = memo(function Cover({ title, category, slot, cover }: Cover
   return (
     <svg className="cover" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="640" height="400" fill={tone.bg} />
-      {motif(r, tone)}
+      <g className="cover-art">{motif(r, tone)}</g>
       <text x="40" y="58" fill={tone.fg} className="cover-label">
         {category}
       </text>

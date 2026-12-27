@@ -2,14 +2,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Project } from "./types";
 import { projects as originalProjects } from "./data/projects";
 import { profile } from "./data/profile";
-import { matchesQuery, validateProject } from "./lib/projects";
+import { matchesFilter, matchesQuery, validateProject } from "./lib/projects";
 import { initMotion, scrollToTarget, setScrollLock } from "./lib/motion";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { About, Services, ToolsBand } from "./components/About";
+import { About, Services } from "./components/About";
 import { Work } from "./components/Work";
 import { Contact, Education, Footer, Outro } from "./components/Sections";
 import { ProjectModal } from "./components/ProjectModal";
+import { DemoPage, type Demo } from "./components/DemoPage";
 
 export function App() {
   const [projects, setProjects] = useState<Project[]>(originalProjects);
@@ -17,6 +18,8 @@ export function App() {
   const [query, setQuery] = useState("");
   const [modalIndex, setModalIndex] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [demo, setDemo] = useState<Demo | null>(null);
+  const [demoOpen, setDemoOpen] = useState(false);
   const [toasts, setToasts] = useState<{ id: number; text: string }[]>([]);
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -41,7 +44,7 @@ export function App() {
     () =>
       projects
         .map((item, index) => ({ item, index }))
-        .filter(({ item }) => (filter === "all" || item.category === filter) && matchesQuery(item, query))
+        .filter(({ item }) => matchesFilter(item, filter) && matchesQuery(item, query))
         .map(({ index }) => index),
     [projects, filter, query],
   );
@@ -68,7 +71,7 @@ export function App() {
   };
 
   const modalOpen = modalIndex !== null;
-  useEffect(() => setScrollLock(modalOpen || menuOpen), [modalOpen, menuOpen]);
+  useEffect(() => setScrollLock(modalOpen || menuOpen || demoOpen), [modalOpen, menuOpen, demoOpen]);
 
   return (
     <>
@@ -81,7 +84,6 @@ export function App() {
         <main id="top" inert={menuOpen}>
           <Hero />
           <About />
-          <ToolsBand isClickable={(skill) => projects.some((p) => matchesQuery(p, skill))} onPickSkill={pickSkill} />
           <Work
             projects={projects}
             visible={visible}
@@ -90,9 +92,13 @@ export function App() {
             query={query}
             setQuery={setQuery}
             onOpen={setModalIndex}
+            onTry={(next) => {
+              setDemo(next);
+              setDemoOpen(true);
+            }}
             searchRef={searchRef}
           />
-          <Services />
+          <Services isClickable={(skill) => projects.some((p) => matchesQuery(p, skill))} onPickSkill={pickSkill} />
           <Education />
           <Outro onCopyEmail={copyEmail} />
           <Contact onNotify={toast} />
@@ -109,6 +115,7 @@ export function App() {
         onChange={setModalIndex}
         onClose={() => setModalIndex(null)}
       />
+      <DemoPage demo={demo} open={demoOpen} onClose={() => setDemoOpen(false)} />
 
       <div className="toast-container" role="status" aria-live="polite">
         {toasts.map((t) => (

@@ -134,5 +134,6 @@ export const projects: Project[] = [
       "https://th.bing.com/th/id/OIP.aNwH6c5khuxM9ZcUMlp3JAHaE8?w=236&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
     link: "https://drive.google.com/file/d/13iobZTWeFY-lt3TlTNaTL2WWhbz3OV1-/preview",
     githubLink: "https://github.com/Janlearns/contextflow_ai_fine_tuning",
+    demo: "https://janlearns-contextflow.streamlit.app/?embed=true&embed_options=dark_theme",
   },
 ];

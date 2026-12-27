@@ -7,6 +7,8 @@ export interface Project {
   githubLink: string;
   /** Id of a drawing in src/lib/covers.ts; empty means "pick by category". */
   cover?: string;
+  /** Page that runs the project live; shows a "Try it" button on its tile. */
+  demo?: string;
 }
 
 export interface Certificate {
@@ -28,10 +30,16 @@ export interface EducationItem {
   tags: string[];
 }
 
+export interface Skill {
+  name: string;
+  /** Title of the entry in "What I do best" it is listed under. */
+  service: string;
+}
+
 /** Shape of src/data/extras.json. */
 export interface Extras {
   cv: string;
-  skills: string[];
+  skills: Skill[];
   certificates: Certificate[];
   education: EducationItem[];
 }

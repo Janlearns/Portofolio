@@ -1,6 +1,6 @@
 /* Motion layer (GSAP + ScrollTrigger + SplitText + Lenis), kept calm on purpose:
    smooth scroll, headings that rise line by line, highlighter strokes that draw in,
-   a slow drift on the hero photo and the pinned-up prints, and the active nav link.
+   a slow drift on the hero sky and the pinned-up prints, and the active nav link.
    Everything here is skipped under prefers-reduced-motion. */
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -81,18 +81,19 @@ function initSplitHeadings() {
   });
 }
 
-/* ── The hero photo and the prints drift a little slower than the page ── */
+/* ── The hero sky and the prints drift at their own pace ── */
 function initDrift() {
-  gsap.to(".hero-art-svg", {
+  gsap.to(".hero-scene", {
     yPercent: 4,
     ease: "none",
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
   });
+  // A variable, not y: GSAP would fold the CSS entrance offset (translate) into its transform for good.
   $$(".print").forEach((el, i) => {
     gsap.fromTo(
       el,
-      { y: 30 + i * 20 },
-      { y: -30 - i * 20, ease: "none", scrollTrigger: { trigger: ".collage", start: "top bottom", end: "bottom top", scrub: true } },
+      { "--drift": `${30 + i * 20}px` },
+      { "--drift": `${-30 - i * 20}px`, ease: "none", scrollTrigger: { trigger: ".collage", start: "top bottom", end: "bottom top", scrub: true } },
     );
   });
 }
@@ -110,7 +111,7 @@ function initReveals() {
   );
   const watched = new WeakSet<Element>();
   const scan = () =>
-    $$(".reveal, .tile, .hl").forEach((el) => {
+    $$(".reveal, .tile, .hl, .print, .squiggle").forEach((el) => {
       if (watched.has(el)) return;
       watched.add(el);
       obs.observe(el);

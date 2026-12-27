@@ -1,94 +1,24 @@
 import { profile } from "../data/profile";
-import { Arrow, Squiggle } from "./Icons";
+import { HeroScene } from "./HeroScene";
+import { Arrow } from "./Icons";
 
-const TOKENS = ["I", "build", "models", "that", "understand", "language", "."];
-const FOCUS = 5;
-/* A drawing, not a measurement: how much each word "looks at" the others.
-   Row FOCUS ("language") leans on "understand" and "models", like a real head would. */
-const WEIGHTS = [
-  [0.7, 0.3, 0.1, 0, 0, 0, 0],
-  [0.4, 0.6, 0.3, 0, 0, 0, 0],
-  [0.1, 0.6, 0.5, 0.1, 0, 0, 0],
-  [0, 0.1, 0.6, 0.4, 0, 0, 0],
-  [0, 0.2, 0.5, 0.3, 0.4, 0, 0],
-  [0, 0.1, 0.7, 0, 0.9, 0.3, 0],
-  [0, 0, 0.1, 0, 0.2, 0.6, 0.3],
-];
-const Y0 = 190;
-const STEP = 72;
-const LEFT = 150;
-const RIGHT = 390;
-
-/** The headline sentence as an attention map, drawn straight onto the hero gradient. */
-function AttentionArt() {
-  return (
-    <svg className="hero-art-svg" viewBox="-16 0 572 760" role="img" aria-label="The sentence “I build models that understand language” drawn as an attention map: the word language connects most strongly to understand and models.">
-      <text x="48" y="84" className="art-label" fill="#3a3631">
-        How a model reads this line
-      </text>
-      <line x1="48" y1="104" x2="160" y2="104" stroke="#22201d" />
-      {WEIGHTS.map((row, i) =>
-        row.map((w, j) =>
-          w > 0 ? (
-            <line
-              key={`${i}-${j}`}
-              className="art-link"
-              x1={LEFT + 14}
-              y1={Y0 + i * STEP - 9}
-              x2={RIGHT - 14}
-              y2={Y0 + j * STEP - 9}
-              stroke={i === FOCUS ? "#b8500a" : "#22201d"}
-              strokeOpacity={i === FOCUS ? 0.35 + w * 0.65 : w * 0.3}
-              strokeWidth={i === FOCUS ? 1 + w * 5 : 1 + w * 2}
-              strokeLinecap="round"
-              style={{ animationDelay: `${(i * 7 + j) * 18}ms` }}
-            />
-          ) : null,
-        ),
-      )}
-      {TOKENS.map((t, i) => (
-        <g key={t + i} className="art-token">
-          <text x={LEFT} y={Y0 + i * STEP} textAnchor="end" fill={i === FOCUS ? "#8a3f06" : "#22201d"}>
-            {t}
-          </text>
-          <text x={RIGHT} y={Y0 + i * STEP} fill={i === 4 || i === 2 ? "#22201d" : "#544d45"}>
-            {t}
-          </text>
-        </g>
-      ))}
-      <text x="48" y="712" className="art-label" fill="#3a3631">
-        Thicker line, more attention
-      </text>
-    </svg>
-  );
-}
-
-/** Gradient panel with the headline, the attention drawing, and a blob card that
-    overlaps both and points recruiters to the work. */
+/** Headline on the left, the sky on the right; the button points recruiters to the work. */
 export function Hero() {
   return (
-    <section className="hero glow" id="hero">
+    <section className="hero" id="hero">
+      <HeroScene />
       <div className="hero-panel">
         <h1 className="hero-title split">
-          I build models that understand <mark className="hl">language.</mark>
+          Rayzan Fazri Ramdany 
         </h1>
-        <p className="hero-sub">
-          {profile.name} is a Data Scientist and AI Engineer in {profile.location}, focused on machine learning, NLP and large language
-          models.
-        </p>
-      </div>
+        <div className="hero-rule" aria-hidden="true" />
 
-      <figure className="hero-art reveal">
-        <AttentionArt />
-      </figure>
-
-      <div className="hero-blob reveal">
-        <Squiggle className="hero-squiggle" />
-        <p className="blob-title">Looking for a data scientist?</p>
-        <p className="blob-text">{profile.status}: roles and projects in ML, NLP and analytics.</p>
-        <a href="#work" className="btn btn--sand">
-          See my work <Arrow />
-        </a>
+        <div className="hero-cta reveal">
+          <p>{profile.status}: roles and projects in ML, NLP and analytics.</p>
+          <a href="#work" className="btn btn--ink">
+            See my work <Arrow />
+          </a>
+        </div>
       </div>
     </section>
   );

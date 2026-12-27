@@ -27,7 +27,7 @@ export function Arrow() {
 export function Squiggle({ className = "" }: { className?: string }) {
   return (
     <svg className={`squiggle ${className}`} viewBox="0 0 120 40" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-      <path d="M4 28c10-18 18-22 22-12s-6 18 4 14 14-24 22-20-2 22 8 20 12-22 22-18 0 18 10 16 12-10 22-14" />
+      <path pathLength={1} d="M4 28c10-18 18-22 22-12s-6 18 4 14 14-24 22-20-2 22 8 20 12-22 22-18 0 18 10 16 12-10 22-14" />
     </svg>
   );
 }
