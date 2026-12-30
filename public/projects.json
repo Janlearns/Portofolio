@@ -1,5 +1,14 @@
 [
   {
+    "title": "Venv Manager",
+    "category": "Aplikasi",
+    "description": "Aplikasi Windows yang mengingatkan untuk menghapus venv begitu selesai dipakai",
+    "image": "",
+    "link": "docs/venv-manager-6634f4.pdf",
+    "githubLink": "https://github.com/Janlearns/venv_manager",
+    "cover": "dashboard"
+  },
+  {
     "title": "Cyberbullying Detection Dari Komentar Youtube Konten",
     "category": "Classification",
     "description": "Proyek ini melatih IndoBERT dan IndoBERTweet untuk mengenali komentar cyberbullying, lalu mengujinya pada komentar YouTube baru yang diambil langsung lewat YouTube Data API.",
