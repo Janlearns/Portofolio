@@ -1,5 +1,14 @@
 [
   {
+    "title": "Research Paper Intelligence",
+    "category": "AI Agent",
+    "description": "Visualisasi permasalahan dalam membaca dan memahami paper ilmiah, seperti pencarian informasi yang memakan waktu, validasi sumber, potensi kesalahan AI, serta kesulitan membandingkan hasil penelitian. Menjadi dasar pengembangan solusi AI untuk membantu analisis paper secara lebih efisien dan tetap terverifikasi.",
+    "image": "",
+    "link": "docs/penjelasan-kode-terbaru-e5996a.pdf",
+    "githubLink": "https://github.com/Janlearns/research_paper_intelligence",
+    "cover": "automation"
+  },
+  {
     "title": "Venv Manager",
     "category": "Aplikasi",
     "description": "Aplikasi Windows yang mengingatkan untuk menghapus venv begitu selesai dipakai",
